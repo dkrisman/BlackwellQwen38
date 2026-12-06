@@ -9,7 +9,7 @@ FROM busybox AS fetch
 ARG LITELLM_REPO=https://github.com/dkrisman/litellm.git
 ARG LITELLM_REF=bq38-12
 ARG PLUGIN_REPO=https://github.com/dkrisman/litellm-claude-code-websearch.git
-ARG PLUGIN_REF=main
+ARG PLUGIN_REF=bq38-21
 ADD ${LITELLM_REPO}#${LITELLM_REF} /litellm-src
 ADD ${PLUGIN_REPO}#${PLUGIN_REF} /plugin
 
@@ -29,5 +29,7 @@ from litellm.litellm_core_utils.prompt_templates.mid_conversation_system import 
 from litellm.llms.hosted_vllm.chat.transformation import HostedVLLMChatConfig
 assert callable(drops_mid_conversation_system)
 import litellm_claude_code_websearch as m
+import litellm_claude_code_websearch.search_cache as sc
+assert not sc.cache_enabled() and callable(sc.tap_write)
 print("smoke OK:", type(m.handler_instance).__name__)
 EOF
