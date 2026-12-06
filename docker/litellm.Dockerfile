@@ -14,6 +14,9 @@ ADD ${LITELLM_REPO}#${LITELLM_REF} /litellm-src
 ADD ${PLUGIN_REPO}#${PLUGIN_REF} /plugin
 
 FROM ${BASE_IMAGE}
+# v1.114 base images run as uid 65532; the hook layer writes root-owned mounts
+# (chatgpt-auth 0700, request firehose), so keep the pre-v1.114 root user.
+USER root
 COPY --from=fetch /litellm-src/litellm/ /app/.venv/lib/python3.13/site-packages/litellm/
 COPY --from=fetch /plugin /plugin
 ENV PYTHONPATH=/plugin/src:/app
